@@ -376,12 +376,7 @@
     </footer>`;
   }
 
-  function rewriteDot() {
-    if (!state.configured) return '';
-    return `<footer class="page-foot page-foot-corner">
-      <button type="button" class="settings-dot" data-action="request-edit" aria-label="Перезаписать сайт" title="Перезаписать сайт">${ICONS.sliders}</button>
-    </footer>`;
-  }
+  
 
   function titleForHome() {
     const first = String(state.content.text || '').trim().split('\n')[0].trim()
@@ -473,7 +468,7 @@
       ? `<div class="actions">${parts.join('')}</div>`
       : `<p class="hint center">Здесь пока ничего нет. Настройки — внизу страницы.</p>`;
 
-    return `<main class="page home-page">${hero}${body}${rewriteDot()}${settingsDot()}</main>`;
+        return `<main class="page home-page">${hero}${body}${settingsDot()}</main>`;
   }
 
   function viewReviews(platforms) {
