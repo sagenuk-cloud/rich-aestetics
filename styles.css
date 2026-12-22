@@ -1352,3 +1352,14 @@ textarea.input {
   object-fit: contain;
   object-position: center;
 }
+
+/* белый фон под макс (надо вставить норм фотку)
+.tile-max {
+  background: #ffffff;
+}
+.tile-max .brand-logo {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.15);  /* увеличиваем картинку, чтобы цветная часть перекрыла белую подложку */
+  border-radius: inherit;
+}
