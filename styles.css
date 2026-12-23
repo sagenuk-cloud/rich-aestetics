@@ -134,7 +134,7 @@ svg{display:block}
 .wifi-connect{margin-top:16px}
 .hint{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 .hint.center{text-align:center}
-.wifi-qr-lead{text-align:center;margin:0 0 14px;font-size:15px;color:var(--muted)}
+.wifi-qr-lead{text-align:center;font-size:15px;color:var(--muted)}
 .wifi-qr-box{display:flex;align-items:center;justify-content:center;width:100%;max-width:280px;margin:0 auto;padding:14px;background:#ffffff;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .wifi-qr-box canvas,.wifi-qr-box img{width:100%;height:auto;max-width:240px;display:block;border-radius:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border:1px solid transparent;border-radius:14px;font:inherit;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;user-select:none;transition:transform .12s ease,opacity .15s ease,box-shadow .2s ease,border-color .15s ease,background-color .15s ease}
@@ -170,6 +170,8 @@ svg{display:block}
 .modal-text{margin:0 0 6px;font-size:14px;line-height:1.45;color:var(--muted)}
 .modal-actions{display:flex;gap:10px;margin-top:18px}
 .modal-actions .btn{flex:1}
+.wifi-modal h3{margin-bottom:10px}
+.wifi-modal .wifi-qr-lead{margin-bottom:12px}
 .wifi-modal .modal-actions{margin-top:16px}
 .form-error{margin:10px 0 0;font-size:13px;font-weight:600;color:#d33a2c}
 .f-section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:12px}
