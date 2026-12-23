@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-color="light" data-style="minimal">
+<html lang="ru" data-style="minimal">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,13 +8,9 @@
   <title>NFC-карта</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Cpath d='M20 43V21h5.2L40 36V21h5v22h-5.2L25 28v15z' fill='%23fff'/%3E%3C/svg%3E">
   <script>
-    // Применяем сохранённую тему до загрузки стилей, чтобы не было мигания.
     (function () {
       try {
         var saved = JSON.parse(localStorage.getItem('nfc-card-site-v1') || '{}');
-        var theme = saved.theme || 'system';
-        var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.color = dark ? 'dark' : 'light';
         document.documentElement.dataset.style = saved.style || 'minimal';
       } catch (e) {}
     })();
@@ -26,7 +22,44 @@
   <div id="app" class="app"></div>
   <div id="overlay" class="overlay" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script src="config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    if (!window.QRCode) {
+      document.write('<script src="https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js"><\/script>');
+    }
+  </script>
+  <script>
+    if (window.QRCode && !window.QRCode.toCanvas) {
+      window.QRCode.toCanvas = function (canvas, text, opts, cb) {
+        opts = opts || {};
+        var container = (canvas && canvas.parentElement) || document.getElementById('wifi-qr-box');
+        if (!container) { if (typeof cb === 'function') cb(new Error('no container')); return; }
+        var size = opts.width || 240;
+        container.innerHTML = '';
+        try {
+          new window.QRCode(container, {
+            text: String(text || ''),
+            width: size,
+            height: size,
+            colorDark: (opts.color && opts.color.dark) || '#000000',
+            colorLight: (opts.color && opts.color.light) || '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 0
+          });
+          var el = container.querySelector('img, canvas');
+          if (el) {
+            el.style.width = '100%';
+            el.style.height = 'auto';
+            el.style.maxWidth = size + 'px';
+            el.style.display = 'block';
+            el.style.borderRadius = '8px';
+          }
+          if (typeof cb === 'function') cb(null);
+        } catch (err) { if (typeof cb === 'function') cb(err); }
+      };
+    }
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
