@@ -245,3 +245,25 @@ textarea.input{min-height:88px;resize:vertical}
 .app{padding-left:16px;padding-right:16px}
 .link-go{padding:8px 11px;font-size:13px}
 }
+
+.btn-danger { color: #d33a2c; }
+.btn-danger:hover { color: #b02a1f; }
+.btn-danger.confirm {
+  background: rgba(211, 58, 44, .1);
+  border-color: #d33a2c;
+  color: #d33a2c;
+}
+
+/* Секция «Сброс»: больше воздуха и отступ у кнопки */
+.sheet-body > .f-section:last-child {
+  padding: 20px;
+  padding-bottom: 22px;
+}
+
+.f-section .btn-danger {
+  margin-top: 16px;
+}
+
+.f-section .btn-danger.confirm {
+  margin-top: 16px;
+}
